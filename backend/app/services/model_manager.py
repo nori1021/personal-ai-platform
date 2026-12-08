@@ -111,7 +111,11 @@ class ModelManager:
             raise map_provider_error(exc) from exc
 
     async def delete(self, model: str) -> None:
-        await self._call(self.provider.delete_model(validate_model_name(model)))
+        model = validate_model_name(model)
+        # Ollama keeps a deleted model in VRAM until its keep_alive expires.
+        if any(r.name == model for r in await self.running()):
+            await self.unload(model)
+        await self._call(self.provider.delete_model(model))
 
     async def load(self, model: str, options: GenerationOptions) -> None:
         await self._call(self.provider.load_model(validate_model_name(model), options))

@@ -77,6 +77,7 @@ export function Models() {
 
   const data = models.data
   const pulls = [...data.pulls].reverse()
+  const downloading = new Set(data.pulls.filter((p) => !p.done).map((p) => p.model))
 
   return (
     <div className="space-y-4">
@@ -191,6 +192,8 @@ export function Models() {
                 </div>
                 {c.installed ? (
                   <Badge tone="green">Installed</Badge>
+                ) : downloading.has(c.name) ? (
+                  <Badge tone="blue">Downloading…</Badge>
                 ) : (
                   canManage && (
                     <Button disabled={!!busy} onClick={() => pull(c.name)}>

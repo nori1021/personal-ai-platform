@@ -80,7 +80,6 @@ class MockProvider(LLMProvider):
     async def delete_model(self, model: str) -> None:
         self._require_model(model)
         self.models.discard(model)
-        self.loaded.discard(model)
 
     async def load_model(self, model: str, options: GenerationOptions) -> None:
         self._require_model(model)

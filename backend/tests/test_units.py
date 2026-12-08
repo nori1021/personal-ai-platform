@@ -100,6 +100,14 @@ def test_model_management_with_mock(client, admin_headers):
     assert client.post("/api/v1/models/pull", headers=admin_headers, json={"model": "bad name!"}).status_code == 422
 
 
+def test_deleting_a_loaded_model_unloads_it_first(client, admin_headers):
+    assert client.post("/api/v1/models/load", headers=admin_headers, json={"model": "mock:echo"}).status_code == 200
+    assert client.delete("/api/v1/models/mock:echo", headers=admin_headers).status_code == 200
+    models = client.get("/api/v1/models", headers=admin_headers).json()
+    assert models["installed"] == []
+    assert models["running"] == []
+
+
 def test_system_status_reports_real_or_null_values(client, admin_headers):
     status = client.get("/api/v1/system/status", headers=auth(admin_headers["Authorization"][7:])).json()
     system = status["system"]

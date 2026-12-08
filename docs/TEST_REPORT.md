@@ -22,7 +22,7 @@
 
 | 対象 | コマンド | 結果 |
 |---|---|---|
-| Backend (pytest) | `cd backend; .\.venv\Scripts\python.exe -m pytest` | **48 passed** |
+| Backend (pytest) | `cd backend; .\.venv\Scripts\python.exe -m pytest` | **49 passed** |
 | Frontend (Vitest) | `cd frontend; npm test` | **10 passed** |
 | Frontend lint (oxlint) | `npm run lint` | 0 warnings / 0 errors |
 | Frontend type check + build | `npm run build`（`tsc -b && vite build`） | 成功 |
@@ -64,8 +64,9 @@ Backend テストは MockProvider と、Ollama API を `httpx.MockTransport` で
 | Ollama 自体の OOM | — | 実際の VRAM/RAM 枯渇は発生させていない（エラー変換はモックテストのみ） | NOT VERIFIED |
 | 外部 LLM API 不使用 | コード上の通信先は `PAP_OLLAMA_BASE_URL` のみ、クラウド Provider なし | — | PASS |
 | モバイル表示 / Light mode | 幅 390px、テーマ切替 | レイアウト崩れなし | PASS |
-| UI からのモデルダウンロード | — | 実モデルでは未実施（API はモックで自動テスト済み） | NOT VERIFIED |
-| 実モデルの削除 | — | 未実施（削除すると再ダウンロードが必要なため） | NOT VERIFIED |
+| UI からのモデルダウンロード | Model Manager で `qwen2.5:0.5b` の Download | 進捗バー表示（379 MB）、3 分 48 秒で完了し一覧に追加。そのモデルで推論: 146.35 tok/s、100% GPU（初回はロード込みで TTFT 41.7 s） | PASS |
+| UI からのモデル削除 | 同モデルを Delete | 一覧から消え、`ollama list` からも削除 | PASS |
+| 削除時のメモリ解放 | 削除後に `/api/ps` を確認 | 削除してもモデルが VRAM に残り、削除後は unload も 404 になることを確認 → 削除前に unload するよう修正（自動テスト追加）。修正後の実モデルでの再確認は未実施 | NOT VERIFIED（修正後） |
 | `start.ps1 -Dev`（Vite 開発サーバー） | — | 未実施 | NOT VERIFIED |
 | クリーンな別 PC でのセットアップ | — | 未実施 | NOT VERIFIED |
 
@@ -104,3 +105,5 @@ System RAM の差分には他プロセスの変動も含まれます。ピーク
 | `start.ps1` の出力をパイプすると終了しない（子プロセスがハンドルを継承） | `Win32_Process.Create` で独立起動 |
 | 会話サービスの `list` メソッドが組み込み型を隠し型注釈でエラー | `list_recent` に改名 |
 | フロントエンド lint 警告（render 中の ref 更新、effect 内 setState など） | 修正し 0 件 |
+| 読み込み済みモデルを削除すると VRAM に残り続ける（Ollama は削除済みモデルの unload を 404 で拒否） | 削除前に unload する |
+| ダウンロード中も同じモデルの Download ボタンが押せる（サーバー側は重複を無視） | ダウンロード中は "Downloading…" 表示に変更 |

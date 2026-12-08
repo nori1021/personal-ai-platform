@@ -16,7 +16,7 @@
 | 5 | Chat / Conversation / Model Manager / System Monitor API | 完了 |
 | 6 | React フロントエンド（Dashboard, Chat, Models, GPU Monitor, API, Settings, Coming Soon） | 完了 |
 | 7 | setup / start / stop / health-check スクリプト | 完了 |
-| 8 | 自動テスト（pytest 48 件, Vitest 10 件）と実機検証 | 完了 |
+| 8 | 自動テスト（pytest 49 件, Vitest 10 件）と実機検証 | 完了 |
 | 9 | ドキュメント（README, ARCHITECTURE, SECURITY, API, TEST_REPORT） | 完了 |
 
 ## Phase 1 — Core AI Platform
@@ -34,7 +34,7 @@
 | Streaming Response | PASS | SSE |
 | Conversation History | PASS | 再起動後も保持（実機確認） |
 | Model Manager | PASS | 一覧/ダウンロード（進捗）/削除/切替/ロード/アンロード/サイズ/GPU 割合 |
-| Model Manager: ダウンロード UI の実機確認 | NOT VERIFIED | API はモックで自動テスト済み。UI から実モデルのダウンロードは未実施（qwen2.5:1.5b は CLI で取得） |
+| Model Manager: UI からのダウンロード・削除の実機確認 | PASS | qwen2.5:0.5b で確認。削除前の unload 処理は修正後の実機再確認が未実施 |
 | Model Manager: モデル別の性能測定 | PARTIAL | 応答ごとの TTFT / tok/s を記録・表示。比較用ベンチマーク機能は Phase 5 |
 | 推論パラメータ設定 | PASS | Settings ページ（admin スコープ） |
 | GPU Monitor | PASS | 履歴グラフはメモリ内（サーバー再起動で消える） |
@@ -42,7 +42,7 @@
 | API Key 作成・失効 | PASS | UI / API / CLI |
 | Rate Limiting | PASS | キーごと 120 req/min（既定）、認証失敗は IP ごと 20 回/分 |
 | Setup and Start Scripts | PASS | setup / start / stop / health-check |
-| Unit Tests | PASS | pytest 48 件, Vitest 10 件 |
+| Unit Tests | PASS | pytest 49 件, Vitest 10 件 |
 | Light / Dark Mode, Responsive | PASS | 390px 幅で確認 |
 
 ## 仕様の API 一覧に対する状態
@@ -52,7 +52,7 @@
 | GET /api/v1/health | PASS |
 | GET /api/v1/system/status | PASS |
 | GET /api/v1/models | PASS |
-| POST /api/v1/models/pull | PASS（モック）/ 実ダウンロードは NOT VERIFIED |
+| POST /api/v1/models/pull | PASS |
 | POST /api/v1/models/unload | PASS |
 | POST /api/v1/chat | PASS |
 | POST /api/v1/generate | PASS |
