@@ -1,0 +1,29 @@
+# Secrets and local configuration
+.env
+*.local
+
+# Runtime data (database, logs, vector store, uploaded documents)
+data/database/
+data/logs/
+data/run/
+data/vector_store/
+data/documents/*
+!data/documents/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-950: #070d1a;
+  --color-navy-900: #0b1426;
+  --color-navy-800: #12203a;
+  --color-navy-700: #1b2d4f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased dark:bg-navy-950 dark:text-slate-100;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+}
+
+.markdown {
+  @apply text-sm leading-relaxed;
+}
+.markdown p {
+  @apply my-2;
+}
+.markdown ul {
+  @apply my-2 list-disc pl-6;
+}
+.markdown ol {
+  @apply my-2 list-decimal pl-6;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  @apply mt-4 mb-2 font-semibold;
+}
+.markdown h1 {
+  @apply text-lg;
+}
+.markdown h2 {
+  @apply text-base;
+}
+.markdown a {
+  @apply text-blue-600 underline dark:text-blue-400;
+}
+.markdown table {
+  @apply my-2 border-collapse text-xs;
+}
+.markdown th,
+.markdown td {
+  @apply border border-slate-300 px-2 py-1 dark:border-slate-700;
+}
+.markdown blockquote {
+  @apply my-2 border-l-4 border-slate-300 pl-3 text-slate-600 dark:border-slate-600 dark:text-slate-400;
+}
+.markdown :not(pre) > code {
+  @apply rounded bg-slate-200 px-1 py-0.5 text-[0.85em] dark:bg-navy-800;
+}

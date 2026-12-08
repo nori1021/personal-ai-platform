@@ -1,0 +1,10 @@
+{
+  "description": "Recommended models for a 4GB VRAM GPU. Nothing here is downloaded automatically.",
+  "models": [
+    { "name": "qwen2.5:0.5b", "purpose": "Simple classification", "default": false },
+    { "name": "qwen2.5:1.5b", "purpose": "Default lightweight model", "default": true },
+    { "name": "qwen2.5:3b", "purpose": "General reasoning", "default": false },
+    { "name": "qwen2.5-coder:3b", "purpose": "Programming", "default": false },
+    { "name": "llama3.2:3b", "purpose": "General-purpose comparison", "default": false }
+  ]
+}
